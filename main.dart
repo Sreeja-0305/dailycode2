@@ -11,144 +11,38 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Responsive UI',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
       home: ResponsiveHomePage(),
     );
   }
 }
 
 class ResponsiveHomePage extends StatelessWidget {
-  const ResponsiveHomePage({super.key});
-
   @override
   Widget build(BuildContext context){
+    double screenWidth=MediaQuery.of(context).size.width;
+    double screenHeight=MediaQuery.of(context).size.height;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Responsive UI Design'),
-    ),
-    body: LayoutBuilder(
-      builder: (context, constraints) {
-        if(constraints.maxWidth>1200)  {
-          return DesktopLayout();
-        }
-        else if(constraints.maxWidth>800 && constraints.maxWidth<=1200){
-          return TabletLayout();
-        } else {
-          return MobileLayout();
-        }
-      },
+        title: Text('MediaQuery Responsive UI'),
+
       ),
-      bottomNavigationBar: Footer(),
-    );
-  }
-}
-
-class MobileLayout extends StatelessWidget {
-  const MobileLayout({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Header(),
-        Expanded(child: CardGridView(crossAxisCount:2)),
-      ],
-      );
-  }
-}
-
-class TabletLayout extends StatelessWidget {
-  const TabletLayout({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Header(),
-        Expanded(child: CardGridView(crossAxisCount:3)),
-      ],
-      );
-  }
-}
-
-class DesktopLayout extends StatelessWidget {
-  const DesktopLayout({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Header(),
-        Expanded(child: CardGridView(crossAxisCount:4)),
-      ],
-      );
-  }
-}
-
-class Header extends StatelessWidget {
-  const Header({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16.0),
-      color: Colors.blue,
-      child: const Center(
-        child: Text(
-          'Welcome to Responsive UI',
-          style: TextStyle(fontSize: 24, color: Colors.white),
-        ),
-        ),
-    );
-  }
-}
-
-class CardGridView extends StatelessWidget {
-  final int crossAxisCount;
-  const CardGridView({super.key, required this.crossAxisCount});
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
-        crossAxisSpacing: 10.0,
-        mainAxisSpacing: 10.0,
-        ),
-        padding: const EdgeInsets.all(10.0),
-        itemCount:10,
-        itemBuilder:(context,index) {
-          return Card(
-            color: Colors.blueAccent,
-            child: Center(
-              child: Text(
-                'Card $index',
-                style: const TextStyle(fontSize: 18,color: Colors.white),
+      body: Center(
+        child: Container(
+          width: screenWidth*0.8,
+          height: screenHeight*0.4,
+          color: Colors.blue,
+          child:Center(
+            child: Text(
+              screenWidth>600? 'Large Screen Layout':'Small Screen Layout',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: screenWidth > 600 ? 24:16,
               ),
             ),
-          );
-        },
-    );
-  }
-}
-
-class Footer extends StatelessWidget {
-  const Footer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16.0),
-      color: Colors.blue,
-      child: const Center(
-        child: Text(
-          'Welcome to KITS college.',
-          style: TextStyle(color: Colors.white),
+          ),
         ),
       ),
-    );
-    }
-}
+      );
+  }
+  }
